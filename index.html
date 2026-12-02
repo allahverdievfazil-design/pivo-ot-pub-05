@@ -191,8 +191,8 @@ label.f input,label.f select,label.f textarea{font:400 16px Onest;padding:11px 1
 .m10 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:#8fb3b0}
 .m10 .meta b{color:#fff;font-weight:700}
 .m10 .lg{background:rgba(255,201,40,.14);color:var(--lager);border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px}
-.m10 h3{overflow-wrap:anywhere;font-size:clamp(22px,2.6vw,27px);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
-.m10 h3 i{font-style:normal;color:#ff6b4a;font-size:.7em;margin:0 6px;vertical-align:2px}
+.m10 h3{overflow-wrap:break-word;word-break:normal;font-size:clamp(20px,2.6vw,27px);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.m10 h3 i{font-style:normal;color:#ff6b4a;font-size:.7em;margin:0 1px;vertical-align:2px}
 .m10 .ko{font-size:13.5px;color:#8fb3b0}.m10 .ko b{font-family:Doto,monospace;font-weight:800;color:var(--lager);font-size:17px;letter-spacing:.5px;text-shadow:0 0 6px rgba(245,197,24,.6);margin-right:2px}
 .m10 p{font-size:14.5px;color:#cfe1df;line-height:1.45}
 .m10 .bk2{grid-column:2;justify-self:start;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--lager);border-bottom:1.5px dashed rgba(255,201,40,.55)}
@@ -556,7 +556,7 @@ const MT_LG={cl:{az:"Çempionlar Liqası",ru:"Лига чемпионов",en:"C
 const MT_MON={az:"dekabr",ru:"декабря",en:"December"};
 function mtDate(d){return L==="en"?d+" "+MT_MON.en:d+" "+MT_MON[L]}
 function mtKo(m){const t=`<b>${m[4]}</b>`;if(!m[5])return t;const n=mtDate(m[0]+1);return L==="az"?`${t}, ${n}, Bakı vaxtı`:L==="ru"?`${t}, ${n} по Баку`:`${t}, ${n}, Baku time`}
-function drawMT(){const nx=nextMT();document.getElementById("mtList").innerHTML=MT.map((m,i)=>`<article class="m10${i===0?" top1":""}${nx&&nx.i===i?" nx":""}">${nx&&nx.i===i?`<span class="nxb">${T[L].mt_next}</span>`:""}<div class="rk">${i+1}</div><div class="meta"><b>${mtDate(m[0])}</b><span class="lg">${MT_LG[m[3]][L]}</span></div><h3 lang="en">${m[1]}<i>VS</i>${m[2]}</h3><div class="ko">${mtKo(m)}</div><p>${m[7][L]}</p><a class="bk2" href="#book" data-d="2026-12-${String(m[0]).padStart(2,"0")}" data-t="${m[6]}">${T[L].mt_book}</a></article>`).join("")}
+function drawMT(){const nx=nextMT();document.getElementById("mtList").innerHTML=MT.map((m,i)=>`<article class="m10${i===0?" top1":""}${nx&&nx.i===i?" nx":""}">${nx&&nx.i===i?`<span class="nxb">${T[L].mt_next}</span>`:""}<div class="rk">${i+1}</div><div class="meta"><b>${mtDate(m[0])}</b><span class="lg">${MT_LG[m[3]][L]}</span></div><h3 lang="en">${m[1]} <i>VS</i> ${m[2]}</h3><div class="ko">${mtKo(m)}</div><p>${m[7][L]}</p><a class="bk2" href="#book" data-d="2026-12-${String(m[0]).padStart(2,"0")}" data-t="${m[6]}">${T[L].mt_book}</a></article>`).join("")}
 function mtPrefill(dd,tt){const d=document.getElementById("bDate"),t=document.getElementById("bTime");if(dd>=d.min)d.value=dd;t.value=tt;drawHall()}
 document.getElementById("mtList").addEventListener("click",e=>{const a=e.target.closest(".bk2");if(!a)return;mtPrefill(a.dataset.d,a.dataset.t)});
 document.getElementById("nxBook").addEventListener("click",()=>{const x=nextMT();if(x)mtPrefill(`2026-12-${String(x.m[0]).padStart(2,"0")}`,x.m[6])});
