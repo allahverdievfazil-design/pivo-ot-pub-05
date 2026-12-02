@@ -239,81 +239,26 @@ footer{background:#021a1c;color:#7d9c99;font-size:13px;text-align:center;padding
 
 
 
-/* intro: tap pours into a PUB05 mug, foam floods the screen, welcome, then the site */
-#intro{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;background:radial-gradient(60% 55% at 50% 45%,#16585c,#031a1c 78%)}
-#intro.out{animation:inOut .7s ease forwards}
-@keyframes inOut{to{transform:translateY(-100%);visibility:hidden}}
-#intro .scene{position:absolute;left:50%;top:50%;height:min(86vh,640px);aspect-ratio:300/520;transform:translate(-50%,-50%)}
-#intro .scene svg{width:100%;height:100%;overflow:visible}
-#intro .beer{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:beerUp 2.4s cubic-bezier(.3,.1,.35,1) .7s forwards}
-@keyframes beerUp{to{transform:scaleY(1)}}
-#intro .head{animation:headUp 2.4s cubic-bezier(.3,.1,.35,1) .7s forwards;transform:translateY(212px)}
-@keyframes headUp{to{transform:translateY(0)}}
-#intro .stream{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:streamOn .45s ease-in .3s forwards,streamOff .35s ease-in 3.1s forwards}
-@keyframes streamOn{to{transform:scaleY(1)}}
-@keyframes streamOff{from{transform:scaleY(1)}to{transform:translateY(100%) scaleY(0)}}
-#intro .handle{transform-box:fill-box;transform-origin:50% 100%;animation:pull .35s ease .1s forwards,push .3s ease 3.05s forwards}
-@keyframes pull{to{transform:rotate(-18deg)}}
-@keyframes push{from{transform:rotate(-18deg)}to{transform:rotate(0)}}
-#intro .bub{transform-box:fill-box;animation:bub linear infinite}
-@keyframes bub{from{transform:translateY(0)}to{transform:translateY(-200px);opacity:0}}
-#intro .spill circle{transform-box:fill-box;transform-origin:center bottom;transform:scale(0);animation:spill .7s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes spill{to{transform:scale(1)}}
-#intro .drip{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:drip 1.1s ease-in forwards}
-@keyframes drip{to{transform:scaleY(1)}}
-#intro .flood{position:absolute;inset:0;clip-path:circle(0% at 50% 48%);animation:flood 1.15s cubic-bezier(.55,0,.25,1) 3.75s forwards;
- background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 0 6px,transparent 7px) 0 0/46px 52px,radial-gradient(circle at 70% 60%,rgba(235,214,160,.55) 0 10px,transparent 11px) 0 0/78px 70px,radial-gradient(circle at 40% 80%,rgba(255,255,255,.8) 0 3px,transparent 4px) 0 0/30px 34px,linear-gradient(180deg,#fffaf0,#fff1c9)}
-@keyframes flood{to{clip-path:circle(150% at 50% 48%)}}
-#intro .flood:before{content:"";position:absolute;left:0;right:0;bottom:0;height:34vh;background:linear-gradient(180deg,rgba(255,201,40,0),rgba(255,190,30,.55) 55%,#f29a0e)}
-#intro .welcome{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;animation:wIn .6s ease 4.55s forwards}
-@keyframes wIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-#intro .welcome .mk{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:var(--lager);border:7px solid var(--teal);display:grid;place-items:center;font:700 40px Oswald;color:var(--night);box-shadow:0 10px 30px rgba(242,154,14,.45)}
-#intro .welcome h2{font:700 clamp(52px,13vw,120px)/.95 Oswald;color:var(--night);letter-spacing:.5px;max-width:13ch;margin:0 auto}
-#intro .welcome p{margin-top:14px;font-size:clamp(16px,2.4vw,20px);color:#5a4210}
-#intro .sndb{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;border:0;cursor:pointer;background:rgba(255,201,40,.95);color:#042a2e;font:700 15px Onest,sans-serif;padding:12px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:sndIn .4s ease .4s both}
-@keyframes sndIn{from{opacity:0;transform:translate(-50%,10px)}}
-#intro .skip{position:absolute;right:16px;bottom:16px;font:600 13px Onest;color:rgba(255,255,255,.55);z-index:3}
+/* intro: cinematic macro shot of a pint being poured — canvas scene + type reveal, ~5.5s, tap to skip */
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;background:#070403;transition:opacity .8s ease,transform .9s ease,filter .8s ease}
+#intro.out{opacity:0;transform:scale(1.06);filter:blur(6px);pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#intro .ttl{position:absolute;left:0;right:0;bottom:clamp(26px,7vh,70px);text-align:center;padding:0 20px;pointer-events:none}
+#intro .ttl .k{font:700 12px Onest,sans-serif;letter-spacing:.42em;text-indent:.42em;color:#f6c65a;opacity:0;transform:translateY(8px);transition:all .8s ease}
+#intro .ttl h2{margin-top:10px;font:700 clamp(30px,6.2vw,64px)/1 Oswald,Impact,sans-serif;letter-spacing:.5px;color:transparent;background:linear-gradient(180deg,#fff7df 10%,#ffd36b 55%,#e8961a 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 18px rgba(255,170,40,.35));opacity:0;transform:translateY(16px);transition:all 1s cubic-bezier(.2,.8,.2,1) .1s}
+#intro .ttl p{margin:10px auto 0;max-width:34ch;font:400 clamp(14px,1.8vw,17px)/1.45 Onest,sans-serif;color:rgba(255,238,205,.78);opacity:0;transform:translateY(10px);transition:all .9s ease .35s}
+#intro.txt .ttl .k,#intro.txt .ttl h2,#intro.txt .ttl p{opacity:1;transform:none}
+#intro .skip{position:absolute;right:16px;top:14px;font:600 12.5px Onest,sans-serif;color:rgba(255,235,200,.5);letter-spacing:.3px}
+#intro .mk5{position:absolute;left:16px;top:12px;width:40px;height:40px;border-radius:50%;background:#ffc928;border:4px solid #0f7a80;display:grid;place-items:center;font:700 16px Oswald,sans-serif;color:#042a2e;opacity:.9}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="intro" aria-hidden="true">
- <div class="scene"><svg viewBox="0 0 300 520">
-  <defs>
-   <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#7d8a8c"/><stop offset=".35" stop-color="#f4f7f7"/><stop offset=".6" stop-color="#b9c3c4"/><stop offset="1" stop-color="#5f6b6d"/></linearGradient>
-   <linearGradient id="beerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset=".45" stop-color="#f6ac16"/><stop offset="1" stop-color="#c46d05"/></linearGradient>
-   <linearGradient id="glassG" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,.08)"/><stop offset=".12" stop-color="rgba(255,255,255,.5)"/><stop offset=".22" stop-color="rgba(255,255,255,.06)"/><stop offset=".85" stop-color="rgba(255,255,255,.04)"/><stop offset=".93" stop-color="rgba(255,255,255,.28)"/><stop offset="1" stop-color="rgba(255,255,255,.05)"/></linearGradient>
-   <clipPath id="mugIn"><path d="M74 268 H226 V478 Q226 496 208 496 H92 Q74 496 74 478 Z"/></clipPath>
-  </defs>
-  <!-- tap -->
-  <rect x="20" y="0" width="260" height="34" rx="8" fill="#0b3f43"/><rect x="20" y="26" width="260" height="8" fill="#062a2e"/>
-  <rect x="134" y="30" width="32" height="70" rx="6" fill="url(#chrome)"/>
-  <path d="M128 96 h44 v22 q0 10 -10 10 h-24 q-10 0 -10 -10z" fill="url(#chrome)"/>
-  <rect x="143" y="126" width="14" height="22" rx="3" fill="url(#chrome)"/>
-  <g class="handle"><rect x="141" y="-58" width="18" height="92" rx="8" fill="#ffc928" stroke="#c98a00" stroke-width="2"/><circle cx="150" cy="-40" r="17" fill="#0b5a60" stroke="#ffc928" stroke-width="3"/><text x="150" y="-34" fill="#ffc928" font-family="Oswald" font-size="16" text-anchor="middle">05</text></g>
-  <!-- stream -->
-  <rect class="stream" x="144" y="146" width="12" height="344" rx="6" fill="url(#beerG)"/>
-  <!-- mug -->
-  <g clip-path="url(#mugIn)">
-   <rect x="70" y="262" width="160" height="240" fill="rgba(255,255,255,.06)"/>
-   <rect class="beer" x="70" y="284" width="160" height="216" fill="url(#beerG)"/>
-   <g class="bubs"></g>
-   <g class="head"><rect x="70" y="270" width="160" height="22" fill="#fffaf0"/><g fill="#fffaf0"><circle cx="72" cy="271" r="13"/><circle cx="88" cy="272" r="13"/><circle cx="104" cy="273" r="16"/><circle cx="120" cy="273" r="16"/><circle cx="136" cy="272" r="15"/><circle cx="152" cy="267" r="14"/><circle cx="168" cy="273" r="12"/><circle cx="184" cy="272" r="11"/><circle cx="200" cy="268" r="11"/><circle cx="216" cy="269" r="14"/></g></g>
-  </g>
-  <path d="M226 300 h18 q36 0 36 40 v70 q0 40 -36 40 h-18" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="16" stroke-linecap="round"/>
-  <path d="M226 300 h18 q36 0 36 40 v70 q0 40 -36 40 h-18" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/>
-  <path d="M70 262 H230 V480 Q230 500 210 500 H90 Q70 500 70 480 Z" fill="url(#glassG)" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-linejoin="round"/>
-  <g stroke="rgba(255,255,255,.22)" stroke-width="6"><line x1="100" y1="296" x2="100" y2="470"/><line x1="200" y1="296" x2="200" y2="470"/></g>
-  <text x="150" y="410" font-family="Oswald" font-size="50" fill="#fffaf0" text-anchor="middle" stroke="#7a4300" stroke-width="1.5" paint-order="stroke" letter-spacing="1">PUB05</text>
-  <!-- foam spilling over the rim -->
-  <g class="spill" fill="#fffaf0"><circle cx="66" cy="254" r="19" style="animation-delay:3.00s"/><circle cx="84" cy="259" r="24" style="animation-delay:3.04s"/><circle cx="102" cy="257" r="25" style="animation-delay:3.08s"/><circle cx="120" cy="249" r="16" style="animation-delay:3.12s"/><circle cx="138" cy="254" r="19" style="animation-delay:3.16s"/><circle cx="156" cy="258" r="20" style="animation-delay:3.20s"/><circle cx="174" cy="258" r="22" style="animation-delay:3.24s"/><circle cx="192" cy="258" r="17" style="animation-delay:3.28s"/><circle cx="210" cy="251" r="25" style="animation-delay:3.32s"/><circle cx="228" cy="258" r="23" style="animation-delay:3.36s"/><circle cx="90" cy="230" r="18" style="animation-delay:3.25s"/><circle cx="120" cy="232" r="19" style="animation-delay:3.30s"/><circle cx="150" cy="220" r="19" style="animation-delay:3.35s"/><circle cx="180" cy="230" r="24" style="animation-delay:3.40s"/><circle cx="210" cy="230" r="20" style="animation-delay:3.45s"/></g>
-  <rect class="drip" x="76" y="262" width="16" height="70" rx="8" fill="#fffaf0" style="animation-delay:3.35s"/>
-  <rect class="drip" x="206" y="262" width="14" height="96" rx="7" fill="#fffaf0" style="animation-delay:3.5s"/>
-  <rect class="drip" x="150" y="262" width="12" height="54" rx="6" fill="#fffaf0" style="animation-delay:3.6s"/>
- </svg></div>
- <div class="flood"></div>
- <div class="welcome"><div><div class="mk">05</div><h2 id="wTitle"></h2><p id="wSub"></p></div></div>
+ <canvas id="introC"></canvas>
+ <div class="mk5">05</div>
+ <div class="ttl"><div class="k">PUB 05 · BAKI</div><h2 id="wTitle"></h2><p id="wSub"></p></div>
  <div class="skip" id="wSkip"></div>
 </div>
 <div class="njs">Səhifəni brauzerdə açın (Chrome, Safari) · Откройте страницу в браузере (Chrome, Safari) · Open this page in a browser (Chrome, Safari)</div>
@@ -733,54 +678,134 @@ function initBooking(){
 }
 initBooking();render();(function(){const f=document.getElementById("fizz");if(!f||matchMedia("(prefers-reduced-motion: reduce)").matches)return;for(let i=0;i<28;i++){const b=document.createElement("i");const s=3+Math.random()*7;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;f.appendChild(b)}})();
 tick();setInterval(tick,1000);
-/* intro sound: synthesized in the browser (no audio files). Browsers block sound until the visitor taps, so a sound button restarts the intro with audio. */
-const SND=(function(){
- let ctx=null;
- function ac(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}return ctx}
- function noiseBuf(c,sec){const b=c.createBuffer(1,Math.floor(c.sampleRate*sec),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
- function pour(c,t0,dur){
-  const src=c.createBufferSource();src.buffer=noiseBuf(c,dur+.5);
-  const bp=c.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.1;
-  bp.frequency.setValueAtTime(420,t0);bp.frequency.linearRampToValueAtTime(1150,t0+dur); // glass fills, pitch rises
-  const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;
-  const g=c.createGain(),am=c.createGain();
-  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.55,t0+.18);g.gain.setValueAtTime(.55,t0+dur-.3);g.gain.linearRampToValueAtTime(0,t0+dur);
-  // glug: irregular amplitude wobble
-  am.gain.setValueAtTime(1,t0);for(let t=t0;t<t0+dur;t+=.05+Math.random()*.07){am.gain.linearRampToValueAtTime(.55+Math.random()*.45,t)}
-  src.connect(bp);bp.connect(lp);lp.connect(am);am.connect(g);g.connect(c.destination);src.start(t0);src.stop(t0+dur+.1);
- }
- function fizz(c,t0,dur){
-  const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
-  let v=0;for(let i=0;i<n;i++){const k=i/n,p=.012*(1-k*.85);if(Math.random()<p)v=(Math.random()*2-1)*(.6+Math.random()*.4);v*=.86;d[i]=v+(Math.random()*2-1)*.04*(1-k)}
-  const src=c.createBufferSource();src.buffer=b;
-  const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=2200;
-  const g=c.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.5,t0+.35);g.gain.setValueAtTime(.5,t0+dur*.55);g.gain.linearRampToValueAtTime(0,t0+dur);
-  src.connect(hp);hp.connect(g);g.connect(c.destination);src.start(t0);
- }
- function play(){const c=ac();if(!c||c.state!=="running")return false;const t=c.currentTime+.05;
-  pour(c,t+.3,2.85);   // tap stream: .3s – 3.15s
-  fizz(c,t+2.9,4.8);   // foam spills, floods the screen, "welcome" shows
-  return true}
- function stop(){if(ctx&&ctx.state==="running")ctx.suspend()}
- return {ac,play,stop};
-})();
 (function(){const el=document.getElementById("intro");if(!el)return;
  if(/nointro/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches){el.remove();return}
- const W={az:["Pub 05-ə xoş gəlmisiniz!","Soyuq pivə, isti qəlyanaltılar və böyük ekranda futbol","Keçmək üçün toxunun","🔊 Səsi aç"],ru:["Приветствуем вас в Pub 05!","Холодное пиво, горячие закуски и футбол на большом экране","Нажмите, чтобы пропустить","🔊 Включить звук"],en:["Welcome to Pub 05!","Cold beer, hot bar snacks and football on the big screen","Tap to skip","🔊 Sound on"]}[L]||[];
+ const W={az:["Soyuq pivə səni gözləyir","Pub 05: təzə çəllək pivəsi və böyük ekranda futbol","Keçmək üçün toxunun"],ru:["Холодное пиво уже ждёт","Pub 05: свежее разливное и футбол на большом экране","Нажмите, чтобы пропустить"],en:["Your cold beer is waiting","Pub 05: fresh draught and football on the big screen","Tap to skip"]}[L]||[];
  document.getElementById("wTitle").textContent=W[0];document.getElementById("wSub").textContent=W[1];document.getElementById("wSkip").textContent=W[2];
- const g=el.querySelector(".bubs"),NS="http://www.w3.org/2000/svg",R=(a,b)=>a+Math.random()*(b-a);
- for(let i=0;i<60;i++){const c=document.createElementNS(NS,"circle");c.setAttribute("class","bub");c.setAttribute("cx",R(80,220));c.setAttribute("cy",R(470,500));c.setAttribute("r",R(1.5,4.5));c.setAttribute("fill","rgba(255,250,225,.85)");c.style.animationDuration=R(1.2,2.6)+"s";c.style.animationDelay=R(.8,3.4)+"s";g.appendChild(c)}
+ const cv=document.getElementById("introC"),x=cv.getContext("2d");
  document.body.style.overflow="hidden";
- const end=()=>{if(el.dataset.d)return;el.dataset.d=1;SND.stop();el.classList.add("out");document.body.style.overflow="";setTimeout(()=>el.remove(),800)};
- let timer=setTimeout(end,7900);
- el.addEventListener("click",end);
- // try sound right away (works only where the browser already allows audio), otherwise offer a button
- const c=SND.ac();
- if(!(c&&c.state==="running"&&SND.play())&&c){
-  const b=document.createElement("button");b.type="button";b.className="sndb";b.textContent=W[3];el.appendChild(b);
-  b.addEventListener("click",e=>{e.stopPropagation();b.remove();
-   c.resume().then(()=>{el.style.display="none";void el.offsetWidth;el.style.display="";clearTimeout(timer);timer=setTimeout(end,7900);SND.play()}).catch(()=>{})});
- }
+ let done=false,raf=0;
+ const end=()=>{if(done)return;done=true;el.classList.add("out");document.body.style.overflow="";setTimeout(()=>{cancelAnimationFrame(raf);el.remove()},900)};
+ el.addEventListener("click",end);setTimeout(end,6400);
+ const R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
+ const ph=(t,a,b)=>cl((t-a)/(b-a),0,1);
+ let Wd,Ht,dpr,G;
+ function size(){dpr=Math.min(window.devicePixelRatio||1,2);Wd=innerWidth;Ht=innerHeight;cv.width=Wd*dpr;cv.height=Ht*dpr;
+  const gh=Math.min(Ht*(Wd>Ht?.5:.54),Wd*1.05,540);G={h:gh,tw:gh*.6,bw:gh*.44,cx:Wd/2,top:Ht*.45-gh*.6};G.bot=G.top+gh;G.base=gh*.055}
+ size();addEventListener("resize",size);
+ // scene data (in glass-relative units)
+ const bokeh=Array.from({length:26},()=>({x:Math.random(),y:Math.random()*.75,r:R(.03,.11),a:R(.12,.38),h:R(28,45),v:R(-.004,.004)}));
+ const bubs=Array.from({length:260},()=>({u:R(.04,.96),y:R(0,1),s:Math.random()<.85?R(.0012,.0035):R(.0035,.006),v:R(.10,.32),w:R(0,6.28)}));
+ const streams=[.27,.52,.71].map(u=>({u,ph:Math.random()}));
+ const drops=Array.from({length:85},()=>({u:R(.03,.97),v:R(.05,.97),r:R(.0035,.011),slide:Math.random()<.16?R(.06,.22):0,d:R(0,1)}));
+ const foamB=Array.from({length:70},()=>({u:Math.random(),r:R(.035,.075),o:R(-.02,.03)}));
+ const foamDots=Array.from({length:140},()=>({u:Math.random(),v:Math.random(),r:R(.002,.007)}));
+ const motes=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),v:R(-.04,-.012),r:R(.6,1.8),a:R(.2,.6),p:R(0,6)}));
+ const spray=Array.from({length:40},()=>({a:R(-2.6,-.5),s:R(.15,.55),l:R(.2,.6),t0:Math.random()}));
+ function glassPath(c,inset){const g=G,i=inset||0,tl=g.cx-g.tw/2+i,tr=g.cx+g.tw/2-i,bl=g.cx-g.bw/2+i*.8,br=g.cx+g.bw/2-i*.8,yb=g.bot-(i?g.base:0);
+  c.beginPath();c.moveTo(tl,g.top+i*.3);c.lineTo(tr,g.top+i*.3);c.lineTo(br,yb-6);c.quadraticCurveTo(br,yb,br-8,yb);c.lineTo(bl+8,yb);c.quadraticCurveTo(bl,yb,bl,yb-6);c.closePath()}
+ const halfW=(y)=>{const k=(y-G.top)/(G.h);return (G.tw+(G.bw-G.tw)*k)/2};
+ const t0=performance.now(),TT=(location.search.match(/introT=([\d.]+)/)||[])[1];
+ function frame(now){const t=TT?+TT:(now-t0)/1000;if(t>5.9&&!done)end();
+  x.setTransform(dpr,0,0,dpr,0,0);
+  const g=G,cam=1+.05*eo(ph(t,0,5.6)),inn=g.h*.013;
+  // ---- background: warm bar at night, out of focus
+  const bg=x.createRadialGradient(g.cx,g.top+g.h*.45,10,g.cx,g.top+g.h*.45,Math.max(Wd,Ht)*.8);
+  bg.addColorStop(0,"#3a1d07");bg.addColorStop(.45,"#160b04");bg.addColorStop(1,"#050302");x.fillStyle=bg;x.fillRect(0,0,Wd,Ht);
+  const fin=eo(ph(t,0,1.2));
+  for(const b of bokeh){const bx=(b.x+b.v*t)*Wd,by=b.y*Ht,r=b.r*Math.max(Wd,Ht);const gg=x.createRadialGradient(bx,by,0,bx,by,r);
+   gg.addColorStop(0,`hsla(${b.h},95%,62%,${b.a*fin})`);gg.addColorStop(.55,`hsla(${b.h},95%,55%,${b.a*.45*fin})`);gg.addColorStop(1,"hsla(30,90%,50%,0)");x.fillStyle=gg;x.beginPath();x.arc(bx,by,r,0,7);x.fill()}
+  {const sp=eo(ph(t,.2,2.4));if(sp>0){const cg=x.createLinearGradient(0,0,0,g.bot);cg.addColorStop(0,`rgba(255,215,140,${.16*sp})`);cg.addColorStop(1,"rgba(255,190,90,0)");x.fillStyle=cg;x.beginPath();x.moveTo(g.cx-g.tw*.18,-10);x.lineTo(g.cx+g.tw*.18,-10);x.lineTo(g.cx+g.tw*1.1,g.bot);x.lineTo(g.cx-g.tw*1.1,g.bot);x.closePath();x.fill();
+   for(const m of motes){const mx=g.cx+(m.x-.5)*g.tw*1.6+Math.sin(t*.6+m.p)*8,my=((m.y+t*m.v)%1)*g.bot;x.fillStyle=`rgba(255,225,160,${m.a*sp})`;x.beginPath();x.arc(mx,my,m.r,0,7);x.fill()}}}
+  x.save();x.translate(g.cx,g.bot);x.scale(cam,cam);x.translate(-g.cx,-g.bot);
+  // ---- light behind the glass
+  const fill=ease(ph(t,.55,3.05)),glow=x.createRadialGradient(g.cx,g.top+g.h*.55,0,g.cx,g.top+g.h*.55,g.h*.95);
+  glow.addColorStop(0,`rgba(255,170,40,${.10+.32*fill})`);glow.addColorStop(1,"rgba(255,140,20,0)");x.fillStyle=glow;x.fillRect(-Wd,-Ht,Wd*3,Ht*3);
+  // ---- bar top (wood) + reflection
+  const bt=g.bot-2;const wood=x.createLinearGradient(0,bt,0,Ht);wood.addColorStop(0,"#2a1407");wood.addColorStop(.06,"#4a260e");wood.addColorStop(1,"#0d0603");
+  x.fillStyle=wood;x.fillRect(-Wd,bt,Wd*3,Ht);
+  x.fillStyle="rgba(255,190,90,.10)";x.fillRect(-Wd,bt,Wd*3,2);
+  // reflection on the bar
+  x.save();x.globalAlpha=.12*fill;const rf=x.createLinearGradient(0,bt,0,bt+g.h*.25);rf.addColorStop(0,"#ffb02e");rf.addColorStop(1,"rgba(255,160,30,0)");x.fillStyle=rf;
+  x.beginPath();x.ellipse(g.cx,bt+g.h*.05,g.bw*.62,g.h*.06,0,0,7);x.fill();x.restore();
+  // ---- liquid inside glass
+  const iTop=g.top+inn*.3,iBot=g.bot-g.base,ih=iBot-iTop;
+  const level=iBot-ih*.80*fill; // beer surface
+  const foamGrow=eo(ph(t,1.3,3.7)),foamH=ih*(.03+.15*foamGrow);
+  const surfY=level-foamH*.15;
+  x.save();glassPath(x,inn);x.clip();
+  // inner dark tint (empty glass)
+  x.fillStyle="rgba(255,240,220,.035)";x.fillRect(g.cx-g.tw,g.top,g.tw*2,g.h);
+  if(fill>0){
+   const amp=g.h*.012*(1-ph(t,2.6,4.2))+g.h*.002;
+   x.beginPath();x.moveTo(g.cx-g.tw,iBot+5);
+   for(let i=0;i<=40;i++){const xx=g.cx-g.tw/2+g.tw*i/40;x.lineTo(xx,surfY+Math.sin(i*.55+t*7)*amp+Math.sin(i*1.3-t*5)*amp*.5)}
+   x.lineTo(g.cx+g.tw,iBot+5);x.closePath();
+   const lg=x.createLinearGradient(0,surfY,0,iBot);lg.addColorStop(0,"#ffd458");lg.addColorStop(.25,"#f7ae22");lg.addColorStop(.75,"#d97a0c");lg.addColorStop(1,"#a65006");x.fillStyle=lg;x.fill();
+   // cylinder shading
+   const sh=x.createLinearGradient(g.cx-g.tw/2,0,g.cx+g.tw/2,0);sh.addColorStop(0,"rgba(60,20,0,.55)");sh.addColorStop(.18,"rgba(60,20,0,0)");sh.addColorStop(.35,"rgba(255,235,150,.18)");sh.addColorStop(.6,"rgba(255,220,120,0)");sh.addColorStop(.86,"rgba(60,20,0,.12)");sh.addColorStop(1,"rgba(50,15,0,.6)");
+   x.fillStyle=sh;x.fillRect(g.cx-g.tw/2,surfY-g.h*.05,g.tw,iBot-surfY+g.h*.1);
+   // inner glow from below
+   const ig=x.createRadialGradient(g.cx,iBot,0,g.cx,iBot,ih*.6);ig.addColorStop(0,"rgba(255,230,140,.35)");ig.addColorStop(1,"rgba(255,200,80,0)");x.fillStyle=ig;x.fillRect(g.cx-g.tw/2,surfY,g.tw,iBot-surfY);
+   // bubbles
+   const lh=iBot-surfY;
+   for(const b of bubs){const yy=iBot-((b.y+t*b.v*.55)%1)*lh;if(yy<surfY+3)continue;const hw=halfW(yy)-inn;const xx=g.cx-hw+2*hw*b.u+Math.sin(t*3+b.w)*1.2;const r=b.s*g.h*(.6+.6*(1-(yy-surfY)/lh));
+    x.fillStyle="rgba(255,246,205,.38)";x.beginPath();x.arc(xx,yy,r,0,7);x.fill();if(r>1.6){x.fillStyle="rgba(255,255,255,.7)";x.beginPath();x.arc(xx-r*.35,yy-r*.35,r*.3,0,7);x.fill()}}
+   for(const s of streams){const hw0=halfW(iBot)-inn;const sx=g.cx-hw0+2*hw0*s.u;for(let k=0;k<14;k++){const p=((k/14)+t*.9+s.ph)%1;const yy=iBot-p*lh;if(yy<surfY+3)continue;x.fillStyle="rgba(255,250,225,.45)";x.beginPath();x.arc(sx+Math.sin(p*9)*1.5,yy,g.h*.0022*(1+p),0,7);x.fill()}}
+  }
+  // foam head
+  if(foamGrow>0){const fTop=surfY-foamH;const fg=x.createLinearGradient(0,fTop,0,surfY+g.h*.03);fg.addColorStop(0,"#fffefa");fg.addColorStop(.55,"#fff5df");fg.addColorStop(.8,"#fbe7b8");fg.addColorStop(1,"rgba(250,205,100,.0)");
+   x.fillStyle=fg;x.fillRect(g.cx-g.tw/2,fTop+foamH*.25,g.tw,foamH*.75+g.h*.03);
+   x.fillStyle="#fffdf6";for(const f of foamB){const hw=halfW(fTop)-inn;const fx=g.cx-hw+2*hw*f.u;x.beginPath();x.arc(fx,fTop+foamH*.3+f.o*g.h*.3*foamGrow,f.r*g.tw*.55*foamGrow+1,0,7);x.fill()}
+   x.fillStyle="rgba(205,170,110,.22)";for(const d of foamDots){const hw=halfW(fTop)-inn;x.beginPath();x.arc(g.cx-hw+2*hw*d.u,fTop+foamH*(.25+.7*d.v),d.r*g.h,0,7);x.fill()}
+   const fs=x.createLinearGradient(g.cx-g.tw/2,0,g.cx+g.tw/2,0);fs.addColorStop(0,"rgba(150,105,45,.22)");fs.addColorStop(.2,"rgba(0,0,0,0)");fs.addColorStop(.85,"rgba(0,0,0,0)");fs.addColorStop(1,"rgba(150,105,45,.26)");x.fillStyle=fs;x.fillRect(g.cx-g.tw/2,fTop,g.tw,foamH+6)}
+  const cond=ph(t,2.5,4.0);
+  if(cond>0){x.fillStyle=`rgba(255,250,240,${.06*cond})`;x.fillRect(g.cx-g.tw,g.top,g.tw*2,g.h)}
+  // light sweep
+  const sw=ph(t,3.5,4.6);if(sw>0&&sw<1){x.globalCompositeOperation="lighter";const sx=g.cx-g.tw+sw*g.tw*2.2;const lg2=x.createLinearGradient(sx-g.tw*.25,g.top,sx+g.tw*.25,g.bot);lg2.addColorStop(0,"rgba(255,240,200,0)");lg2.addColorStop(.5,"rgba(255,240,200,.28)");lg2.addColorStop(1,"rgba(255,240,200,0)");x.fillStyle=lg2;x.fillRect(g.cx-g.tw,g.top,g.tw*2,g.h);x.globalCompositeOperation="source-over"}
+  x.restore();
+  // ---- glass body: rim, walls, thick base
+  x.save();glassPath(x,0);x.lineWidth=2;const gs=x.createLinearGradient(g.cx-g.tw/2,0,g.cx+g.tw/2,0);gs.addColorStop(0,"rgba(255,255,255,.55)");gs.addColorStop(.5,"rgba(255,255,255,.12)");gs.addColorStop(1,"rgba(255,255,255,.45)");x.strokeStyle=gs;x.stroke();
+  x.fillStyle="rgba(255,255,255,.03)";x.fill();x.restore();
+  // base block
+  x.save();const bb=x.createLinearGradient(0,g.bot-g.base,0,g.bot);bb.addColorStop(0,`rgba(255,200,110,${.15+.35*fill})`);bb.addColorStop(1,"rgba(255,255,255,.18)");x.fillStyle=bb;
+  x.beginPath();x.moveTo(g.cx-g.bw/2+3,g.bot-g.base);x.lineTo(g.cx+g.bw/2-3,g.bot-g.base);x.lineTo(g.cx+g.bw/2-2,g.bot-4);x.quadraticCurveTo(g.cx+g.bw/2-2,g.bot,g.cx+g.bw/2-8,g.bot);x.lineTo(g.cx-g.bw/2+8,g.bot);x.quadraticCurveTo(g.cx-g.bw/2+2,g.bot,g.cx-g.bw/2+2,g.bot-4);x.closePath();x.fill();x.restore();
+  // rim highlight
+  x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=2.2;x.beginPath();x.ellipse(g.cx,g.top,g.tw/2,g.h*.018,0,Math.PI,0);x.stroke();
+  x.strokeStyle="rgba(255,255,255,.22)";x.beginPath();x.ellipse(g.cx,g.top,g.tw/2,g.h*.018,0,0,Math.PI);x.stroke();
+  // vertical speculars
+  const spec=(u,w,a)=>{const y1=g.top+g.h*.08,y2=g.bot-g.base-g.h*.04;const k1=halfW(y1),k2=halfW(y2);x.beginPath();x.moveTo(g.cx-k1+2*k1*u,y1);x.lineTo(g.cx-k1+2*k1*(u+w),y1);x.lineTo(g.cx-k2+2*k2*(u+w),y2);x.lineTo(g.cx-k2+2*k2*u,y2);x.closePath();
+   const sg=x.createLinearGradient(0,y1,0,y2);sg.addColorStop(0,`rgba(255,255,255,${a})`);sg.addColorStop(.5,`rgba(255,255,255,${a*.6})`);sg.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sg;x.fill()};
+  spec(.08,.045,.42);spec(.15,.015,.3);spec(.86,.03,.18);
+  // foam dome rising over the rim, and two slow drips down the outside
+  const dome=eo(ph(t,3.0,4.4));
+  if(dome>0){const hw=g.tw/2*.97;x.fillStyle="#fffdf6";
+   for(const f of foamB){const fx=g.cx-hw+2*hw*f.u,edge=1-Math.pow(Math.abs(f.u-.5)*2,2);const fy=g.top+g.h*.012-dome*g.h*.045*edge;x.beginPath();x.arc(fx,fy,(f.r*g.tw*.42+2)*(.6+.4*edge),0,7);x.fill()}
+   const dg=x.createLinearGradient(0,g.top-g.h*.06,0,g.top+g.h*.03);dg.addColorStop(0,"rgba(255,255,255,0)");dg.addColorStop(1,"rgba(220,185,120,.18)");x.fillStyle=dg;x.fillRect(g.cx-hw,g.top-g.h*.07,hw*2,g.h*.1);
+   for(const [u,d0,len] of [[.07,3.8,.16],[.9,4.15,.10]]){const k=eo(ph(t,d0,d0+1.4));if(k<=0)continue;const yy=g.top+g.h*.01,ln=len*g.h*k,xx0=g.cx-halfW(yy)+2*halfW(yy)*u;const xx1=g.cx-halfW(yy+ln)+2*halfW(yy+ln)*u;
+    x.strokeStyle="rgba(255,252,240,.92)";x.lineCap="round";x.lineWidth=g.h*.009;x.beginPath();x.moveTo(xx0,yy);x.lineTo(xx1,yy+ln);x.stroke();x.fillStyle="#fffdf6";x.beginPath();x.arc(xx1,yy+ln,g.h*.008,0,7);x.fill()}}
+  // condensation droplets on the outside of the cold glass
+  if(cond>0){for(const d of drops){const yy0=g.top+g.h*.06+d.v*(g.h*.86);const sl=d.slide?d.slide*g.h*eo(ph(t,3.3+d.d*.7,5.8)):0;const yy=Math.min(yy0+sl,g.bot-g.base);const hw=halfW(yy)*.98;const xx=g.cx-hw+2*hw*d.u;const r=d.r*g.h*.9*cond;
+    if(sl>1){x.strokeStyle="rgba(255,240,205,.22)";x.lineWidth=Math.max(1,r*.8);x.beginPath();x.moveTo(xx,yy0);x.lineTo(xx,yy);x.stroke()}
+    x.fillStyle="rgba(70,30,0,.38)";x.beginPath();x.ellipse(xx,yy+r*.18,r*1.02,r*1.2,0,0,7);x.fill();
+    const dgr=x.createRadialGradient(xx,yy+r*.25,0,xx,yy,r);dgr.addColorStop(0,"rgba(255,236,170,.75)");dgr.addColorStop(1,"rgba(255,215,130,.25)");x.fillStyle=dgr;x.beginPath();x.ellipse(xx,yy,r*.86,r,0,0,7);x.fill();
+    x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.arc(xx-r*.32,yy-r*.42,Math.max(.7,r*.26),0,7);x.fill()}}
+  // ---- the pour stream (from the tap above)
+  const sOn=ph(t,.35,.6),sOff=ph(t,2.9,3.25);
+  if(sOn>0&&sOff<1){const sTop=-20+(g.top+20)*sOff*0,yEnd=fill>0?surfY:iBot;const y0=Math.max(-10,(yEnd+10)*sOff-10);const y1=-10+(yEnd+10)*sOn;
+   const sxp=g.cx+g.tw*.08,sw2=g.h*.022*(1-sOff*.6);
+   const sg=x.createLinearGradient(sxp-sw2,0,sxp+sw2,0);sg.addColorStop(0,"rgba(190,100,10,.9)");sg.addColorStop(.35,"#ffd25a");sg.addColorStop(.6,"#f6a61c");sg.addColorStop(1,"rgba(170,80,5,.9)");
+   x.fillStyle=sg;x.beginPath();x.moveTo(sxp-sw2*.7,y0);for(let yy=y0;yy<=y1;yy+=8){x.lineTo(sxp-sw2*(.7+.3*(yy/y1))+Math.sin(yy*.05+t*20)*1.2,yy)}for(let yy=y1;yy>=y0;yy-=8){x.lineTo(sxp+sw2*(.7+.3*(yy/y1))+Math.sin(yy*.05+t*20)*1.2,yy)}x.closePath();x.fill();
+   x.fillStyle="rgba(255,250,220,.5)";x.fillRect(sxp-sw2*.25,y0,sw2*.2,y1-y0);
+   // splash at impact
+   if(sOn>=1&&fill>0){for(const p of spray){const pt=((t*2+p.t0)%1);const px=sxp+Math.cos(p.a)*p.s*g.h*.12*pt,py=surfY+Math.sin(p.a)*p.s*g.h*.1*pt+pt*pt*g.h*.06;x.fillStyle=`rgba(255,245,210,${.7*(1-pt)})`;x.beginPath();x.arc(px,py,g.h*.004*(1-pt)+.6,0,7);x.fill()}}}
+  x.restore();
+  // vignette + film grain light
+  const vg=x.createRadialGradient(Wd/2,Ht/2,Math.max(Wd,Ht)*.42,Wd/2,Ht/2,Math.max(Wd,Ht)*.75);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.5)");x.fillStyle=vg;x.fillRect(0,0,Wd,Ht);
+  const fadeIn=1-ph(t,0,.6);if(fadeIn>0){x.fillStyle=`rgba(0,0,0,${fadeIn})`;x.fillRect(0,0,Wd,Ht)}
+  if(t>3.3&&!el.classList.contains("txt"))el.classList.add("txt");
+  if(!done||t<7)raf=requestAnimationFrame(frame)}
+ raf=requestAnimationFrame(frame);
 })();
 
 
