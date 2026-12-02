@@ -691,7 +691,7 @@ tick();setInterval(tick,1000);
  const ph=(t,a,b)=>cl((t-a)/(b-a),0,1);
  let Wd,Ht,dpr,G;
  function size(){dpr=Math.min(window.devicePixelRatio||1,2);Wd=innerWidth;Ht=innerHeight;cv.width=Wd*dpr;cv.height=Ht*dpr;
-  const gh=Math.min(Ht*(Wd>Ht?.5:.54),Wd*1.05,540);G={h:gh,tw:gh*.6,bw:gh*.44,cx:Wd/2,top:Ht*.45-gh*.6};G.bot=G.top+gh;G.base=gh*.055}
+  const gh=Math.min(Ht*(Wd>Ht?.5:.54),Wd*.9,540);G={h:gh,tw:gh*.56,bw:gh*.54,cx:Wd/2-gh*.07,top:Ht*.45-gh*.6};G.bot=G.top+gh;G.base=gh*.055}
  size();addEventListener("resize",size);
  // scene data (in glass-relative units)
  const bokeh=Array.from({length:26},()=>({x:Math.random(),y:Math.random()*.75,r:R(.03,.11),a:R(.12,.38),h:R(28,45),v:R(-.004,.004)}));
@@ -773,6 +773,21 @@ tick();setInterval(tick,1000);
   // rim highlight
   x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=2.2;x.beginPath();x.ellipse(g.cx,g.top,g.tw/2,g.h*.018,0,Math.PI,0);x.stroke();
   x.strokeStyle="rgba(255,255,255,.22)";x.beginPath();x.ellipse(g.cx,g.top,g.tw/2,g.h*.018,0,0,Math.PI);x.stroke();
+  // mug handle (thick glass loop on the right)
+  {const rx=g.cx+halfW(g.top+g.h*.2),y1=g.top+g.h*.2,y2=g.bot-g.h*.2,out=g.h*.2,lw=g.h*.065;
+   const hp=()=>{x.beginPath();x.moveTo(rx-2,y1);x.bezierCurveTo(rx+out*1.15,y1-g.h*.02,rx+out*1.15,y2+g.h*.02,rx-2,y2)};
+   hp();x.lineCap="round";x.lineWidth=lw;x.strokeStyle=`rgba(255,${200+30*fill|0},${140*fill|0},${.10+.16*fill})`;x.stroke();
+   hp();x.lineWidth=lw*.92;x.strokeStyle="rgba(255,255,255,.07)";x.stroke();
+   x.save();x.translate(-lw*.36,0);hp();x.lineWidth=1.6;x.strokeStyle="rgba(255,255,255,.55)";x.stroke();x.restore();
+   x.save();x.translate(lw*.36,0);hp();x.lineWidth=1.4;x.strokeStyle="rgba(255,255,255,.35)";x.stroke();x.restore();
+   x.save();x.translate(lw*.05,0);hp();x.lineWidth=lw*.18;x.strokeStyle="rgba(255,255,255,.22)";x.stroke();x.restore()}
+  // 05 Pub logo printed on the glass
+  {const lx=g.cx,ly=g.top+g.h*.5,lr=g.h*.1;x.save();x.translate(lx,ly);x.scale(.94,1);
+   x.fillStyle="rgba(255,201,40,.96)";x.beginPath();x.arc(0,0,lr,0,7);x.fill();
+   x.lineWidth=lr*.2;x.strokeStyle="#0f7a80";x.beginPath();x.arc(0,0,lr*.9,0,7);x.stroke();
+   x.fillStyle="#042a2e";x.font=`700 ${lr*.95}px Oswald,Impact,sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText("05",0,lr*.06);
+   x.fillStyle="rgba(255,250,235,.95)";x.font=`700 ${lr*.42}px Oswald,Impact,sans-serif`;x.fillText("P U B",0,lr*1.5);
+   x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.ellipse(-lr*.35,-lr*.45,lr*.35,lr*.16,-.5,0,7);x.fill();x.restore()}
   // vertical speculars
   const spec=(u,w,a)=>{const y1=g.top+g.h*.08,y2=g.bot-g.base-g.h*.04;const k1=halfW(y1),k2=halfW(y2);x.beginPath();x.moveTo(g.cx-k1+2*k1*u,y1);x.lineTo(g.cx-k1+2*k1*(u+w),y1);x.lineTo(g.cx-k2+2*k2*(u+w),y2);x.lineTo(g.cx-k2+2*k2*u,y2);x.closePath();
    const sg=x.createLinearGradient(0,y1,0,y2);sg.addColorStop(0,`rgba(255,255,255,${a})`);sg.addColorStop(.5,`rgba(255,255,255,${a*.6})`);sg.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sg;x.fill()};
@@ -785,7 +800,7 @@ tick();setInterval(tick,1000);
    for(const [u,d0,len] of [[.07,3.8,.16],[.9,4.15,.10]]){const k=eo(ph(t,d0,d0+1.4));if(k<=0)continue;const yy=g.top+g.h*.01,ln=len*g.h*k,xx0=g.cx-halfW(yy)+2*halfW(yy)*u;const xx1=g.cx-halfW(yy+ln)+2*halfW(yy+ln)*u;
     x.strokeStyle="rgba(255,252,240,.92)";x.lineCap="round";x.lineWidth=g.h*.009;x.beginPath();x.moveTo(xx0,yy);x.lineTo(xx1,yy+ln);x.stroke();x.fillStyle="#fffdf6";x.beginPath();x.arc(xx1,yy+ln,g.h*.008,0,7);x.fill()}}
   // condensation droplets on the outside of the cold glass
-  if(cond>0){for(const d of drops){const yy0=g.top+g.h*.06+d.v*(g.h*.86);const sl=d.slide?d.slide*g.h*eo(ph(t,3.3+d.d*.7,5.8)):0;const yy=Math.min(yy0+sl,g.bot-g.base);const hw=halfW(yy)*.98;const xx=g.cx-hw+2*hw*d.u;const r=d.r*g.h*.9*cond;
+  if(cond>0){for(const d of drops){const yy0=g.top+g.h*.06+d.v*(g.h*.86);const sl=d.slide?d.slide*g.h*eo(ph(t,3.3+d.d*.7,5.8)):0;const yy=Math.min(yy0+sl,g.bot-g.base);const hw=halfW(yy)*.98;const xx=g.cx-hw+2*hw*d.u;if(Math.hypot((xx-g.cx)/.94,yy-(g.top+g.h*.5))<g.h*.17)continue;const r=d.r*g.h*.9*cond;
     if(sl>1){x.strokeStyle="rgba(255,240,205,.22)";x.lineWidth=Math.max(1,r*.8);x.beginPath();x.moveTo(xx,yy0);x.lineTo(xx,yy);x.stroke()}
     x.fillStyle="rgba(70,30,0,.38)";x.beginPath();x.ellipse(xx,yy+r*.18,r*1.02,r*1.2,0,0,7);x.fill();
     const dgr=x.createRadialGradient(xx,yy+r*.25,0,xx,yy,r);dgr.addColorStop(0,"rgba(255,236,170,.75)");dgr.addColorStop(1,"rgba(255,215,130,.25)");x.fillStyle=dgr;x.beginPath();x.ellipse(xx,yy,r*.86,r,0,0,7);x.fill();
